@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff7eb3">
+<meta name="description" content="A little birthday surprise">
+<title>Happy Birthday Chhutki</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js";</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"><div><div class="vh">💖</div><span id="veilT" class="vt"></span></div></div>
+
+<!-- LOCK -->
+<section id="lock" class="page on">
+  <div id="lockCard" class="card lock-card tilt rv">
+    <div id="padlock" class="padlock" aria-hidden="true"><span class="shackle"></span><span class="lbody"><span>💗</span></span></div>
+    <h1 class="gt">A surprise is waiting</h1>
+    <p class="lead">Only one special person knows the secret word…</p>
+    <form id="lockForm" autocomplete="off" novalidate>
+      <input id="pw" type="text" name="nickname" placeholder="Your nickname" aria-label="Nickname" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      <button id="open" class="btn wide" type="submit">Open with love 💝</button>
+    </form>
+    <p id="err" class="err" role="alert"></p>
+    <p id="hint" class="hint">Psst… tap the balloons 🎈</p>
+  </div>
+</section>
+
+<nav id="nav" aria-label="Pages" hidden></nav>
+
+<main>
+<!-- HOME -->
+<section id="home" class="page">
+  <div class="hero">
+    <div class="rv">
+      <button id="heroBtn" class="hero-photo" type="button" aria-label="See the photo full screen">
+        <img id="heroImg" alt="A favourite photo">
+        <span class="deco d1" aria-hidden="true">🎈</span><span class="deco d2" aria-hidden="true">💖</span><span class="deco d3" aria-hidden="true">🌸</span><span class="deco d4" aria-hidden="true">✨</span>
+      </button>
+    </div>
+    <h1 id="hello" class="wave"></h1>
+    <p id="homeLead" class="lead typed rv" style="--i:2"></p>
+    <div class="rv" style="--i:3">
+      <button class="btn pulse" type="button" data-go="wishes">Start the magic ✨</button>
+      <button id="release" class="btn ghost" type="button">Release balloons 🎈</button>
+    </div>
+    <p class="chip bob rv" style="--i:4">Tip: tap any balloon to burst it into flowers 🌸</p>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes" class="page">
+  <h2 class="gt rv">Wishes for you</h2>
+  <p class="lead rv" style="--i:1">A few little wishes, from the heart.</p>
+  <div id="wishList" class="grid"></div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos" class="page">
+  <h2 class="gt rv">Our photos</h2>
+  <p class="lead rv" style="--i:1">Tap a photo to open it, or play them all.</p>
+  <div class="rv" style="--i:2"><button id="slide" class="btn" type="button">▶ Play slideshow</button></div>
+  <div id="photoList" class="photos"></div>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories" class="page">
+  <h2 class="gt rv">Our memories</h2>
+  <p class="lead rv" style="--i:1">Little moments that made us, us.</p>
+  <div id="memList" class="timeline draw"></div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons" class="page">
+  <h2 class="gt rv">Why you are special</h2>
+  <p class="lead rv" style="--i:1">Tap a heart to flip it.</p>
+  <div id="reasonList" class="grid small"></div>
+</section>
+
+<!-- GAMES -->
+<section id="games" class="page">
+  <h2 class="gt rv">Memory match</h2>
+  <div class="game rv" style="--i:1">
+    <div class="stats"><span class="pill">Moves: <b id="moves">0</b></span><span class="pill">Pairs: <b id="pairs">0</b>/6</span><button id="resetMatch" class="pill pill-btn" type="button">↻ Shuffle</button></div>
+    <div id="match" class="match"></div>
+    <p id="matchMsg" class="msg" role="status"></p>
+    <img id="matchWin" class="match-win" alt="Your prize photo" hidden>
+  </div>
+</section>
+
+<!-- WHEEL -->
+<section id="wheel" class="page">
+  <h2 class="gt rv">Spin for your treat</h2>
+  <div class="rv" style="--i:1">
+    <div id="wheelWrap" class="wheel-wrap">
+      <div class="pointer"></div>
+      <canvas id="disc" aria-hidden="true"></canvas>
+      <div id="bulbs" class="bulbs" aria-hidden="true"></div>
+      <div class="hub">🎁</div>
+    </div>
+  </div>
+  <div class="rv" style="--i:2"><button id="spin" class="btn pulse" type="button">Spin the wheel 🎡</button></div>
+  <p id="won" class="prize" role="status"></p>
+  <ul id="wheelList" class="chips"></ul>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <h2 class="gt rv">Sibling quiz</h2>
+  <div id="quizCard" class="card quiz rv" style="--i:1">
+    <p id="qnum" class="qnum"></p>
+    <div class="progress"><i id="qbar"></i></div>
+    <p id="q" class="qtext"></p>
+    <div id="answers" class="answers"></div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<section id="gifts" class="page">
+  <h2 class="gt rv">Your gifts</h2>
+  <p class="lead rv" style="--i:1">Tap a box to unwrap it.</p>
+  <div id="giftList" class="gifts"></div>
+  <h2 class="gt rv">Secret message</h2>
+  <p class="lead rv" style="--i:1">Rub the card to reveal it.</p>
+  <div class="scratch rv" style="--i:2"><p id="secret"></p><canvas id="scratch" aria-label="Scratch card"></canvas></div>
+</section>
+
+<!-- CAKE -->
+<section id="cake" class="page">
+  <h2 class="gt rv">Make a wish</h2>
+  <p class="lead rv" style="--i:1">Close your eyes, make a wish, then tap every flame… or blow!</p>
+  <div class="rv" style="--i:2">
+    <div id="cakeScene" class="cake-scene">
+      <div id="candles" class="candles"></div>
+      <div class="tier t1"></div>
+      <div class="tier t2"></div>
+      <div class="plate"></div>
+    </div>
+  </div>
+  <div class="rv" style="--i:3"><button id="blow" class="btn ghost" type="button">🎤 Blow with the microphone</button></div>
+  <p id="done" class="prize" role="status"></p>
+  <button id="relight" class="btn ghost" type="button" hidden>Light them again 🕯️</button>
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="page">
+  <h2 class="gt rv">A letter for you</h2>
+  <div id="envWrap" class="rv" style="--i:1">
+    <div class="env-zone">
+      <div class="env-hearts" aria-hidden="true"><i style="--x:15%;--d:0s;--dx:-14px">💗</i><i style="--x:38%;--d:.9s;--s:1.5rem">💖</i><i style="--x:62%;--d:1.8s;--dx:18px">🌸</i><i style="--x:82%;--d:2.7s;--s:1rem">💕</i></div>
+      <button id="env" class="envelope" type="button" aria-label="Open the letter">
+        <span class="env-back"></span>
+        <span class="env-paper">For you 💗</span>
+        <span class="env-front"></span>
+        <span class="env-flap"></span>
+        <span class="seal">💌</span>
+      </button>
+    </div>
+    <p class="lead">Tap the envelope</p>
+  </div>
+  <div id="text" class="card letter" hidden>
+    <p id="letterBody" class="letter-body"></p>
+    <p id="sign" class="sign"></p>
+    <button id="skip" class="btn ghost small" type="button" hidden>Show all</button>
+  </div>
+</section>
+</main>
+
+<!-- PHOTO VIEWER -->
+<div id="big" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <div class="lb-stage"><img id="lbImg" alt="Photo"></div>
+  <button id="lbClose" class="lb-btn lb-close" type="button" aria-label="Close">✕</button>
+  <button id="lbPrev" class="lb-btn lb-prev" type="button" aria-label="Previous photo">‹</button>
+  <button id="lbNext" class="lb-btn lb-next" type="button" aria-label="Next photo">›</button>
+  <div class="lb-bar"><span id="lbCount"></span><button id="lbPlay" class="btn small" type="button">▶ Play</button></div>
+</div>
+
+<button id="music" class="fab music" type="button" aria-label="Pause music" hidden><span class="eq"><i></i><i></i><i></i><i></i></span><span class="note">♪</span></button>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/balloons.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/games.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
