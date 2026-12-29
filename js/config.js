@@ -16,29 +16,29 @@ window.CONFIG = {
   hint: "It's what I always call you 😉",          // shown after 2 wrong tries
 
   wishes: [
-    "May your laugh stay loud 🌸",
-    "May your dreams say yes for everything you planned ✨",
-    "May there always be cake 🍰",
-    "May this year be gentle and bright 💖",
-    "May this year you complete a successful trip 💖",
+    "May your laugh stay loud and same always 🌸",
+    "May your dreams come true for everything you planned ✨",
+    "May there always you get what you want in life  🍰",
+    "May this year be love, gentle and bright 💖",
+    "May this year you complete a successful dream trip 💖",
     "May this year you find someone 💖"
   ],
 
   /* [title, text] */
   memories: [
-    ["The day you arrived in my life", "I will always remember cutee chhutki."],
+    ["The day you arrived in my life", "I’ll always be thankful that I got my Chhutki."],
     ["Our silliest fight", "The day when I showed the real you."],
-    ["A day I felt proud", "When you are in the zone while working on any new problem."],
+    ["A day I felt proud", "When I saw you proudly sharing your opinions and taking a stand for everyone."],
     ["Today", "Another year of you, but for me still the same chhutki."]
   ],
 
   reasons: [
     "You make the office lively",
-    "You know my best and worst jokes",
-    "You never give up once you decide",
-    "You share food and time, sometimes with emotions",
-    "Your heart is as kind and pure as the mountains",
-    "You are now Team Chhutki"
+    "You know my best and worst inside stories",
+    "Once you make up your mind, you never give up.",
+    "You share your food, your time, and sometimes even your emotions(thoda sa).",
+    "Your heart is as kind and pure as the mountains.",
+    "You’re not just my Chhutki anymore—you’re everyone’s Chhutki."
   ],
 
   /* [question, [answers], index of the right answer (0 = first)] */
@@ -46,9 +46,9 @@ window.CONFIG = {
     ["Who is the favourite today?", ["Debolina", "Nishant", "Sayan"], 0],
     ["What do you deserve today?", ["Music", "A treat", "Winter trekking"], 0],
     ["Who is always on your side?", ["Your brother", "Your alarm", "Your charger"], 0],
-    ["Who gets the biggest piece of food?", ["You, politely", "Your brother, proudly", "Nobody, we are fair"], 1],
+    ["Who gets the biggest piece of food?", ["You, politely", "Your brother, proudly", "Nobody, we are fair"], 0],
     ["What happens when you enter “the zone”?", ["You take a nap", "You order snacks", "World off, problem solved"], 2],
-    ["How loud is your laugh in the office?", ["Library quiet", "Heard three floors away", "What laugh?"], 1],
+    ["How loud is your laugh in the office?", ["Library quiet", "Heard one floors away", "What laugh?"], 1],
     ["What is your brother’s best talent?", ["Teasing you with full dedication", "Losing arguments quietly", "Sharing the last bite"], 0],
     ["How many complaints are allowed on a winter trek?", ["Zero", "A few, with drama", "One per step"], 1],
     ["Will you always be Chhutki?", ["Only till next year", "I want to appeal", "Yes, forever, no refunds"], 2]
@@ -56,7 +56,7 @@ window.CONFIG = {
 
   wheel: ["Ice cream", "Movie", "Shopping", "Pizza", "Winter trekking", "Your wish"],
 
-  gifts: ["One dinner treat", "One movie of your choice", "One argument you win"],
+  gifts: ["One papri chat treat", "One movie of your choice", "One argument you win"],
 
   secret: "You are the best gift for me 💗",
 
