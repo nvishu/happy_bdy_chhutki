@@ -65,7 +65,7 @@ window.CONFIG = {
   /* Optional settings */
   heroPhoto: "photos/pic1.jpg",    // big photo on the home page
   matchPhoto: "photos/pic10.jpg",  // memory match card cover and prize
-  balloons: { phone: 11, tablet: 17, desktop: 24 },  // balloons on screen
+  balloons: { phone: 12, tablet: 18, desktop: 25 },  // balloons on screen
   candles: 5,      // number of candles on the cake
-  photoCount: 12   // how many photos to look for (pic1.jpg ... picN.jpg)
+  photoCount: 100   // how many photos to look for (pic1.jpg ... picN.jpg)
 };
